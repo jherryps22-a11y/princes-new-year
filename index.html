@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Little Princess 👑</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#ff9acb;--gold:#f8d58a;--white:#fff3fa}
+html{scroll-behavior:smooth}
+body{background:#13091f;color:var(--white);font-family:Georgia,serif;overflow-x:hidden}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:radial-gradient(ellipse at 15% 20%,#a43c8b66,transparent 42%),
+ radial-gradient(ellipse at 85% 80%,#633bb766,transparent 42%),
+ linear-gradient(145deg,#12091f,#32113d,#170b29)
+}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:white;box-shadow:0 0 12px #ffb8dc;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+.floating{position:fixed;bottom:-35px;z-index:5;pointer-events:none;animation:float 9s linear forwards}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.screen{min-height:100svh;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 22px;position:relative}
+.screen.active{display:flex;animation:appear .8s ease}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow,.label{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase}
+.crown{font-size:65px;filter:drop-shadow(0 0 20px #ffc66e);animation:floatCrown 3s infinite ease-in-out}
+@keyframes floatCrown{50%{transform:translateY(-12px) rotate(7deg)}}
+h1{font-size:clamp(43px,11vw,76px);line-height:1.15;color:#ffe2f0;text-shadow:0 0 30px #ff70b5;margin:22px 0}
+h2{font-size:clamp(29px,8vw,43px);color:#ffd7eb;margin:18px 0;text-shadow:0 0 20px #ed75b966}
+.subtitle{font-size:16px;line-height:1.9;color:#f4c9df}
+.btn{border:1px solid #ffe1ee;border-radius:50px;padding:15px 27px;margin-top:25px;background:linear-gradient(120deg,#ff78b9,#a66de0,#e9b6d9);color:white;font-weight:bold;letter-spacing:1px;cursor:pointer;box-shadow:0 10px 35px #ed71b966;transition:.3s}
+.btn:active{transform:scale(.94)}
+.btn:hover{transform:translateY(-4px)}
+.ghost{background:#ffffff12;border:1px solid #ffcae677;margin:8px;padding:13px 20px}
+.panel{width:100%;max-width:580px;padding:30px 24px;border:1px solid #ffcae655;border-radius:26px;background:linear-gradient(145deg,#ffffff20,#ffffff07);backdrop-filter:blur(14px);box-shadow:0 20px 50px #0006}
+.panel p{line-height:2;color:#f9dce9;font-size:16px}
+.answers{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.answer{padding:13px 18px;border:1px solid #ffcae688;border-radius:30px;background:#ffffff12;color:white;font-size:14px;cursor:pointer;transition:.3s}
+.answer:hover{background:#d65e9d}
+.response{min-height:65px;color:#ffdaeb;line-height:1.8;margin-top:20px;font-style:italic}
+.progress{display:flex;gap:8px;margin:25px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffffff35}
+.dot.on{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.count{font-size:70px;color:var(--gold);text-shadow:0 0 30px #ff9acb}
+section.content{padding:85px 20px;text-align:center}
+.card{max-width:650px;margin:25px auto;padding:30px 25px;border:1px solid #ffcae655;border-radius:25px;background:linear-gradient(145deg,#ffffff19,#ffffff06);backdrop-filter:blur(15px);box-shadow:0 20px 50px #0006}
+.card p{font-size:16px;line-height:2;color:#f9dce9}
+.gold-line{width:100px;height:2px;margin:25px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;max-width:650px;margin:35px auto}
+.photo-card{padding:8px;border-radius:20px;background:linear-gradient(145deg,#ffdaed,#d6a5ff,#f5d18d);box-shadow:0 15px 30px #0007;transition:.4s}
+.photo-card:nth-child(even){transform:translateY(14px)}
+.photo-card img{width:100%;height:220px;object-fit:cover;display:block;border-radius:14px;cursor:pointer}
+.photo-name{color:#4a2140;font-size:12px;font-weight:bold;padding:10px 3px 5px}
+.note{font-size:13px;color:#eec4df;line-height:1.8}
+.letter{max-width:580px;margin:30px auto;padding:30px 25px;border-radius:8px 25px;background:linear-gradient(135deg,#fff0f6,#f4d9eb,#f8e7cf);color:#673b57;box-shadow:0 20px 50px #0007}
+.letter h3{font-size:25px;color:#9b4e7b;margin-bottom:20px}
+.letter p{line-height:2;font-size:15px}
+.signature{margin-top:25px;color:#9b4e7b;font-style:italic;font-size:19px}
+#lightbox{display:none;position:fixed;inset:0;z-index:20;background:#09030eef;align-items:center;justify-content:center;padding:20px}
+#lightbox img{max-width:100%;max-height:80vh;border-radius:18px}
+#close{position:absolute;right:22px;top:15px;font-size:38px;cursor:pointer}
+.music{position:fixed;right:14px;bottom:16px;z-index:10;border:1px solid #ffffff55;border-radius:50px;padding:12px 17px;background:#55234dcc;color:white;cursor:pointer;backdrop-filter:blur(12px)}
+footer{text-align:center;padding:30px;color:#d5a8c9;font-size:12px}
+@media(min-width:700px){.photo-card img{height:280px}}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<div class="screen active" id="s0">
+ <div class="eyebrow">A little surprise just for you</div>
+ <div class="crown">👑</div>
+ <h1>Hey,<br>Princess Kecil!</h1>
+ <p class="subtitle">Someone prepared something special for you. 💗</p>
+ <p class="note" style="margin-top:12px">A little journey before the new year begins...</p>
+ <button class="btn" onclick="next(1)">OPEN MY SURPRISE ✨</button>
+ <div class="progress"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+</div>
+
+<div class="screen" id="s1">
+ <div class="eyebrow">Question number one</div>
+ <div class="crown">🌷</div>
+ <h2>Princess, boleh tanya sesuatu?</h2>
+ <div class="panel">
+  <p>Kalau tahun baru punya satu hadiah untukmu, apa yang paling kamu inginkan?</p>
+  <div class="answers" style="margin-top:22px">
+   <button class="answer" onclick="jawab(1,'Kebahagiaan')">Kebahagiaan 💗</button>
+   <button class="answer" onclick="jawab(1,'Kesuksesan')">Kesuksesan ✨</button>
+   <button class="answer" onclick="jawab(1,'Ketenangan')">Ketenangan 🌸</button>
+  </div>
+  <div class="response" id="r1"></div>
+ </div>
+ <button class="btn" id="b1" style="display:none" onclick="next(2)">LANJUTKAN 💌</button>
+ <div class="progress"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div>
+</div>
+
+<div class="screen" id="s2">
+ <div class="eyebrow">Question number two</div>
+ <div class="crown">🦋</div>
+ <h2>Satu hal yang perlu kamu ingat...</h2>
+ <div class="panel">
+  <p>Ketika hari-harimu terasa berat, apa yang harus kamu lakukan?</p>
+  <div class="answers" style="margin-top:22px">
+   <button class="answer" onclick="jawab(2,'Tetap semangat')">Tetap semangat 💪</button>
+   <button class="answer" onclick="jawab(2,'Percaya diri')">Percaya diri 🌷</button>
+   <button class="answer" onclick="jawab(2,'Jangan menyerah')">Jangan menyerah ❤️</button>
+  </div>
+  <div class="response" id="r2"></div>
+ </div>
+ <button class="btn" id="b2" style="display:none" onclick="next(3)">ADA SATU LAGI ✨</button>
+ <div class="progress"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div>
+</div>
+
+<div class="screen" id="s3">
+ <div class="eyebrow">The last little question</div>
+ <div class="crown">💖</div>
+ <h2>Sudah siap menyambut 2027?</h2>
+ <div class="panel">
+  <p>Semoga kamu siap menerima banyak cerita indah yang menantimu tahun ini. Jadi...</p>
+  <div class="answers" style="margin-top:22px">
+   <button class="answer" onclick="jawab(3,'Siap!')">SIAP! 🥳</button>
+   <button class="answer" onclick="jawab(3,'Sangat siap!')">SANGAT SIAP! 👑</button>
+  </div>
+  <div class="response" id="r3"></div>
+ </div>
+ <button class="btn" id="b3" style="display:none" onclick="countdown()">BUKA KEJUTAN TERAKHIR 🎁</button>
+</div>
+
+<div class="screen" id="s4">
+ <div class="eyebrow">Something beautiful is coming</div>
+ <h2>For My Little Princess</h2>
+ <div class="count" id="count">3</div>
+ <p class="subtitle">A little moment, a special wish...</p>
+</div>
+
+<div id="main" style="display:none">
+ <section class="content">
+  <div class="eyebrow">✦ A BRAND NEW BEGINNING ✦</div>
+  <div class="crown">👑</div>
+  <h1 style="font-size:clamp(42px,10vw,65px)">HAPPY NEW<br>YEAR 2027!</h1>
+  <p class="subtitle">Selamat Tahun Baru, Princess Kecil! 💐</p>
+  <div class="gold-line"></div>
+  <div class="card">
+   <p>
+    Hai, Princess Kecil! ❤️<br><br>
+    Akhirnya kita sampai di halaman baru.
+    Ada cerita yang sudah berlalu, kenangan
+    yang tetap tersimpan, dan kesempatan
+    baru yang sedang menunggu di depan.<br><br>
+    Semoga tahun 2027 membawa banyak
+    kebahagiaan untukmu. Semoga setiap
+    impian yang kamu simpan perlahan
+    menemukan jalannya untuk menjadi nyata.<br><br>
+    Jika suatu hari perjalanan terasa berat,
+    jangan lupa bahwa kamu sudah melewati
+    banyak hal sampai sejauh ini.
+    Tetap percaya pada dirimu sendiri,
+    ya. Setiap langkah kecil tetap berarti.<br><br>
+    Semoga senyummu lebih sering hadir,
+    hatimu selalu diberi ketenangan,
+    dan hal-hal baik datang silih berganti.
+    You deserve beautiful days ahead! 🥹
+   </p>
+  </div>
+ </section>
+
+ <section class="content">
+  <div class="eyebrow">✦ LITTLE MOMENTS, BIG MEMORIES ✦</div>
+  <h2>Our Memory Gallery 📸</h2>
+  <p class="note">Empat foto, empat potongan cerita.<br>Setiap momen punya tempat tersendiri.</p>
+  <div class="gallery">
+   <div class="photo-card">
+    <img src="IMG-20261226-WA0001.jpg" alt="Memory 1" onclick="lihat(this)">
+    <div class="photo-name">Beautiful Memory ✨</div>
+   </div>
+   <div class="photo-card">
+    <img src="IMG-20261229-WA0008.jpg" alt="Memory 2" onclick="lihat(this)">
+    <div class="photo-name">Sweet Moment 💗</div>
+   </div>
+   <div class="photo-card">
+    <img src="IMG-20261229-WA0010.jpg" alt="Memory 3" onclick="lihat(this)">
+    <div class="photo-name">Little Happiness 🌷</div>
+   </div>
+   <div class="photo-card">
+    <img src="IMG-20261229-WA0012.jpg" alt="Memory 4" onclick="lihat(this)">
+    <div class="photo-name">Forever Remembered 👑</div>
+   </div>
+  </div>
+  <div class="gold-line"></div>
+  <p class="note">"Some moments become memories, and some memories become treasures."</p>
+ </section>
+
+ <section class="content">
+  <div class="eyebrow">✦ A LITTLE LETTER ✦</div>
+  <h2>Something From The Heart 💌</h2>
+  <div class="letter">
+   <h3>Dear Princess...</h3>
+   <p>
+    Untuk Princess Kecil,<br><br>
+    Terima kasih sudah menjadi bagian
+    dari cerita dan kenangan yang indah.<br><br>
+    Semoga kamu tidak pernah kehilangan
+    semangat untuk mengejar hal-hal yang
+    kamu impikan. Jangan terlalu keras
+    pada dirimu sendiri ketika sesuatu
+    belum berjalan sesuai harapan.<br><br>
+    Teruslah bertumbuh, teruslah belajar,
+    dan jangan lupa menghargai setiap
+    proses yang sedang kamu jalani.<br><br>
+    Semoga tahun ini dipenuhi kesempatan
+    baru, kabar baik, tawa, dan kebahagiaan
+    yang datang tanpa diduga.<br><br>
+    <b>You deserve all the beautiful things life has to offer.</b> ✨
+   </p>
+   <div class="signature">With warm wishes, ❤️</div>
+  </div>
+ </section>
+
+ <section class="screen" style="display:flex;min-height:75vh">
+  <div class="eyebrow">✦ HERE'S TO NEW BEGINNINGS ✦</div>
+  <div class="crown">💖</div>
+  <h2>Cheers to 2027!</h2>
+  <p class="subtitle">May your days be brighter,<br>
+  your dreams grow bigger,<br>and your heart find happiness.</p>
+  <div class="gold-line"></div>
+  <h2 style="font-size:29px">Stay Happy, Princess! 👑</h2>
+  <p class="subtitle">A beautiful year is waiting for you.</p>
+ </section>
+ <footer>Made with warm wishes for Princess Kecil 💗<br>✦ HAPPY NEW YEAR 2027 ✦</footer>
+</div>
+
+<div id="lightbox" onclick="tutup()">
+ <span id="close">×</span>
+ <img id="besar" src="" alt="Foto Princess">
+</div>
+
+<audio id="music" loop preload="auto" autoplay playsinline>
+ <source src="adekk.mp3" type="audio/mpeg">
+</audio>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Musik OFF</button>
+
+<script>
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+
+function mulaiMusik(){
+ if(music.paused){
+  music.play().then(()=>{
+   musicBtn.textContent="♫ Musik ON";
+  }).catch(()=>{
+   musicBtn.textContent="♫ Sentuh layar untuk musik";
+  });
+ }
+}
+
+function toggleMusic(){
+ if(music.paused){
+  mulaiMusik();
+ }else{
+  music.pause();
+  musicBtn.textContent="♫ Musik OFF";
+ }
+}
+
+// Coba putar otomatis saat halaman dibuka
+window.addEventListener("load",mulaiMusik);
+
+// Jika browser memblokir autoplay, mulai saat sentuhan pertama.
+// Jika tombol musik disentuh langsung, biarkan onclick yang memulainya.
+document.addEventListener("pointerdown",function mulaiSaatSentuh(e){
+ if(e.target.closest("#musicBtn"))return;
+ mulaiMusik();
+},{once:true});
+
+for(let i=0;i<75;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*3+"s";
+ document.getElementById("stars").appendChild(s);
+}
+
+function next(n){
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ document.getElementById("s"+n).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function jawab(n,choice){
+ const messages={
+  1:"Semoga "+choice.toLowerCase()+" selalu menjadi bagian dari hari-harimu. Kamu pantas mendapatkannya. 💗",
+  2:"Betul! Apa pun yang terjadi, jangan lupa bahwa kamu lebih kuat dari yang kamu kira. 🌷",
+  3:"Kalau begitu, mari kita sambut tahun baru dengan senyuman paling indah! 🥳"
+ };
+ document.getElementById("r"+n).textContent=messages[n];
+ document.getElementById("b"+n).style.display="inline-block";
+ document.querySelectorAll("#s"+n+" .answer").forEach(b=>b.disabled=true);
+}
+
+function countdown(){
+ next(4);
+ let n=3;
+ document.getElementById("count").textContent=n;
+ const timer=setInterval(()=>{
+  n--;
+  if(n>0){
+   document.getElementById("count").textContent=n;
+  }else{
+   clearInterval(timer);
+   document.getElementById("count").textContent="✨";
+   setTimeout(()=>{
+    document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+    document.getElementById("main").style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"});
+    fireworks();
+   },800);
+  }
+ },1000);
+}
+
+function fireworks(){
+ for(let i=0;i<35;i++){
+  setTimeout(()=>{
+   const h=document.createElement("div");
+   h.className="floating";
+   h.textContent=["💗","✨","💕","🌸","🎉"][Math.floor(Math.random()*5)];
+   h.style.left=Math.random()*100+"%";
+   h.style.fontSize=(15+Math.random()*20)+"px";
+   document.body.appendChild(h);
+   setTimeout(()=>h.remove(),9000);
+  },i*120);
+ }
+}
+
+setInterval(()=>{
+ const h=document.createElement("div");
+ h.className="floating";
+ h.textContent=["💗","✨","💕","🌸"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=(13+Math.random()*18)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),9000);
+},1500);
+
+function lihat(img){
+ document.getElementById("besar").src=img.src;
+ document.getElementById("lightbox").style.display="flex";
+}
+function tutup(){
+ document.getElementById("lightbox").style.display="none";
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")tutup();
+});
+</script>
+</body>
+</html>
